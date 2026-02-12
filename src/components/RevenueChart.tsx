@@ -28,9 +28,10 @@ export function RevenueChart({ data, isLoading }: RevenueChartProps) {
 
   const chartData = data?.byWeekMRR ?? []
 
-  const handleLegendClick = (entry: { dataKey?: string }) => {
-    const key = entry.dataKey
-    if (!key) return
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleLegendClick = (entry: any) => {
+    const key = String(entry.dataKey)
+    if (!entry.dataKey) return
     setHiddenLines(prev => {
       const next = new Set(prev)
       if (next.has(key)) next.delete(key)
@@ -49,7 +50,7 @@ export function RevenueChart({ data, isLoading }: RevenueChartProps) {
           <YAxis tick={{ fontSize: 11 }} stroke="#9ca3af" tickFormatter={(v) => formatCurrency(v)} />
           <Tooltip
             contentStyle={{ borderRadius: '8px', border: '1px solid #e5e7eb', fontSize: '12px' }}
-            formatter={(value: number) => [`$${value.toLocaleString()}`, undefined]}
+            formatter={(value: number | undefined) => [`$${(value ?? 0).toLocaleString()}`, undefined]}
           />
           <Legend
             wrapperStyle={{ fontSize: '12px', cursor: 'pointer' }}

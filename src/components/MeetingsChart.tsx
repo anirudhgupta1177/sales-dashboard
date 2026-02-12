@@ -27,9 +27,10 @@ export function MeetingsChart({ data, isLoading }: MeetingsChartProps) {
 
   const chartData = data?.byWeek ?? []
 
-  const handleLegendClick = (entry: { dataKey?: string }) => {
-    const key = entry.dataKey
-    if (!key) return
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleLegendClick = (entry: any) => {
+    const key = String(entry.dataKey)
+    if (!entry.dataKey) return
     setHiddenLines(prev => {
       const next = new Set(prev)
       if (next.has(key)) next.delete(key)
